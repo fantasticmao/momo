@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
+## 2026-12-02
+
+### Added
+
+- 新增本地视频短代码，浏览器不支持 HTML5 播放时显示提示文字。
+- 新增 Bilibili 播放器短代码，窄屏下降低播放器高度。
+
+### Changed
+
+- 主题元数据改为 `theme.yaml`。
+- 访问统计、Twitter 卡片和 Open Graph 改为使用主题自己的模板。
+- 中文阅读时间文案改为「预计阅读」。
+- 最低 Hugo 版本提高到 0.169.0。
+- 示例站点关闭分类和标签页。
+
+### Fixed
+
+- 修正 CodePen 短代码的 `id` 参数。
+
+Full Changelog: [0a005be...0c72e99](https://github.com/fantasticmao/momo/compare/0a005be...0c72e99)
+
 ## 2026-11-12
 
 ### Changed
