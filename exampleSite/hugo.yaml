@@ -1,0 +1,38 @@
+title: MoMo
+theme: momo
+enableEmoji: true
+
+disableKinds:
+  - taxonomy
+  - term
+outputs:
+  home:
+    - html
+    - rss
+  section:
+    - html
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    style: github
+
+params:
+  author: fantasticmao
+
+menus:
+  main:
+    - name: Home
+      weight: 1
+      url: /homepage
+    - name: Post
+      weight: 2
+      url: /post
+    - name: Moments
+      weight: 3
+      url: /moments/
+    - name: Abtout
+      weight: 4
+      url: /about

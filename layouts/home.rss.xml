@@ -1,0 +1,77 @@
+{{- $authorEmail := "" }}
+{{- with site.Params.author }}
+    {{- if reflect.IsMap . }}
+        {{- with .email }}
+            {{- $authorEmail = . }}
+        {{- end }}
+    {{- end }}
+{{- end }}
+
+{{- $authorName := "" }}
+{{- with site.Params.author }}
+    {{- if reflect.IsMap . }}
+        {{- with .name }}
+            {{- $authorName = . }}
+        {{- end }}
+    {{- else }}
+        {{- $authorName = . }}
+    {{- end }}
+{{- end }}
+
+{{- $momentsSection := site.GetPage "/moments" }}
+{{- $pages := site.RegularPages }}
+{{- with $momentsSection }}
+    {{- $pages = union $pages .Pages }}
+{{- end }}
+{{- $pages = $pages.ByDate.Reverse }}
+{{- $limit := site.Config.Services.RSS.Limit }}
+{{- if ge $limit 1 }}
+    {{- $pages = $pages | first $limit }}
+{{- end }}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>{{ site.Title }}</title>
+        <link>{{ .Permalink }}</link>
+        <description>Recent content on {{ site.Title }}</description>
+        <generator>Hugo</generator>
+        <language>{{ site.Language.Locale }}</language>
+        {{ with $authorEmail }}
+            <managingEditor>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</managingEditor>
+        {{ end }}
+        {{ with $authorEmail }}
+            <webMaster>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</webMaster>
+        {{ end }}
+        {{ with site.Copyright }}
+            <copyright>{{ . }}</copyright>
+        {{ end }}
+        {{ with $pages }}
+            <lastBuildDate>{{ (index .ByLastmod.Reverse 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+        {{ end }}
+        {{- with .OutputFormats.Get "RSS" }}
+            {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+        {{- end }}
+        {{- range $pages }}
+            {{- if eq .Section "moments" }}
+                {{- $permalink := printf "%s#moment-%d" $momentsSection.Permalink .Date.Unix }}
+                <item>
+                    <title>{{ with .Title }}{{ . }}{{ else }}{{ i18n "moment_on" . }}{{ end }}</title>
+                    <link>{{ $permalink }}</link>
+                    <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+                    {{- with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
+                    <guid>{{ $permalink }}</guid>
+                    <description>{{ .Content | transform.XMLEscape | safeHTML }}</description>
+                </item>
+            {{- else }}
+                <item>
+                    <title>{{ .Title }}</title>
+                    <link>{{ .Permalink }}</link>
+                    <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+                    {{- with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
+                    <guid>{{ .Permalink }}</guid>
+                    <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
+                </item>
+            {{- end }}
+        {{- end }}
+    </channel>
+</rss>

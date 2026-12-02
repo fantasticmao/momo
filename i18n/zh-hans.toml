@@ -4,6 +4,9 @@ other = "版权所有"
 [page_not_found]
 other = "找不到页面"
 
+[moment_on]
+other = '动态发布于 {{ .Date.Format "2006-01-02 15:04:05" }}'
+
 [post_tips]
 one = '发表于 {{ .Date.Format "2006-01-02" }}，预计阅读 1 分钟'
 other = '发表于 {{ .Date.Format "2006-01-02" }}，预计阅读 {{ .ReadingTime }} 分钟'
