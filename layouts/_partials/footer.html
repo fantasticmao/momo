@@ -1,6 +1,6 @@
 <footer>
-    {{- if eq .Kind "page" }}
-    {{ partial "single/utterances.html" . }}
+    {{- if not (eq .Kind "home") }}
+    {{ partial "utterances.html" . }}
     {{- end }}
     <p>
         {{- with .Site.Params.author -}}
@@ -38,3 +38,6 @@
     })
 </script>
 {{- end }}
+
+{{ partial "math.html" . }}
+{{ partial "google_analytics.html" . }}

@@ -22,6 +22,10 @@ name = "Post"
 weight = 2
 url = "/post"
 [[menus.main]]
-name = "Abtout"
+name = "Moments"
 weight = 3
+url = "/moments/"
+[[menus.main]]
+name = "Abtout"
+weight = 4
 url = "/about"
