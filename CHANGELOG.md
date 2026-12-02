@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
 - 新增本地视频短代码，浏览器不支持 HTML5 播放时显示提示文字。
 - 新增 Bilibili 播放器短代码，窄屏下降低播放器高度。
+- 新增 Moments 时间线，按时间倒序展示短动态，示例站点可从主导航进入。
 
 ### Changed
 
@@ -18,12 +19,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 - 中文阅读时间文案改为「预计阅读」。
 - 最低 Hugo 版本提高到 0.169.0。
 - 示例站点关闭分类和标签页。
+- 页面模板改到 Hugo 新的布局路径，局部模板移到 `_partials`。
+- 评论改为除首页以外的页面都显示。
 
 ### Fixed
 
 - 修正 CodePen 短代码的 `id` 参数。
 
-Full Changelog: [0a005be...0c72e99](https://github.com/fantasticmao/momo/compare/0a005be...0c72e99)
+Full Changelog: [0a005be...b4bb792](https://github.com/fantasticmao/momo/compare/0a005be...b4bb792)
 
 ## 2026-11-12
 
