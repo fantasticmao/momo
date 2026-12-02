@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
 - 修正 CodePen 短代码的 `id` 参数。
 
-Full Changelog: [0a005be...8b26753](https://github.com/fantasticmao/momo/compare/0a005be...8b26753)
+Full Changelog: [0a005be...5e289e3](https://github.com/fantasticmao/momo/compare/0a005be...5e289e3)
 
 ## 2026-11-12
 
