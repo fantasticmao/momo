@@ -5,10 +5,8 @@
 {{ $theme   := 8862 }}{{/* create on codepen.io */}}
 
 <script defer data-slug-hash="{{ .Get " id" }}"
-data-user="{{ or (.Get "user") $user }}"
-data-height="{{ or (.Get "height") $height }}"
-data-default-tab="{{ or (.Get "tab") $tab }}"
-data-theme-id="{{ or (.Get "theme") $theme }}"
-class='codepen'
-src="//codepen.io/assets/embed/ei.js"
-></script>
+    data-user="{{ or (.Get "user") $user }}"
+    data-height="{{ or (.Get "height") $height }}"
+    data-default-tab="{{ or (.Get "tab") $tab }}"
+    data-theme-id="{{ or (.Get "theme") $theme }}"
+    class='codepen' src="//codepen.io/assets/embed/ei.js"></script>
