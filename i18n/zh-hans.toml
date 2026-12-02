@@ -10,3 +10,6 @@ other = '发表于 {{ .Date.Format "2006-01-02" }}，预计阅读 {{ .ReadingTim
 
 [powered_by]
 other = "技术支持"
+
+[video_not_supported]
+other = "您的浏览器不支持 HTML5 视频播放。"

@@ -1,0 +1,6 @@
+{{/* DEFAULTS */}}
+
+<video controls preload="metadata" style="width: {{ .Get "width" | default "100%" }}; height: auto; display: block;">
+    <source src="{{ .Get "src" }}" type="video/mp4">
+    {{ i18n "video_not_supported" . }}
+</video>

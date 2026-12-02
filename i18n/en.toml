@@ -10,3 +10,6 @@ other = 'Posted on {{ .Date.Format "2006-01-02" }}, {{ .ReadingTime }} minutes r
 
 [powered_by]
 other = "Powered by"
+
+[video_not_supported]
+other = "Your browser does not support HTML5 video playback."

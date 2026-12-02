@@ -2,5 +2,7 @@
 <link rel="stylesheet" href="{{ $theme.RelPermalink }}">
 {{- $fonts := resources.Get "css/fonts.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $fonts.RelPermalink }}">
+{{- $biliplayer := resources.Get "css/biliplayer.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $biliplayer.RelPermalink }}">
 {{- $emgithub := resources.Get "css/emgithub.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $emgithub.RelPermalink }}">
