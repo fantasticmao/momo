@@ -4,24 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
-## 2026-12-02
+## 2026-12-03
 
 ### Added
 
 - 新增本地视频短代码和 Bilibili 播放器短代码。
-- 新增 Moments 时间线，按时间倒序展示短动态。
+- 新增 Moments 时间线，按时间倒序展示短动态，并写入站点 RSS。
+- 围栏代码块中的 Mermaid 图会渲染成图表。
 
 ### Changed
 
 - 最低 Hugo 版本提高到 0.158.0。
 - 评论改为除首页以外的页面都显示。
-- Moments 动态写入站点 RSS，并链接到时间线中的对应位置。
 
 ### Fixed
 
 - 修正 CodePen 短代码的 `id` 参数。
 
-Full Changelog: [0a005be...5e289e3](https://github.com/fantasticmao/momo/compare/0a005be...5e289e3)
+Full Changelog: [0a005be...d0a842f](https://github.com/fantasticmao/momo/compare/0a005be...d0a842f)
 
 ## 2026-11-12
 
