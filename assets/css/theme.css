@@ -127,6 +127,14 @@ h6 {
   font-size: 1.25rem;
 }
 
+small {
+  font-size: 0.875rem;
+}
+
+strong {
+  font-weight: bold;
+}
+
 a {
   color: var(--link);
   text-decoration: none;
@@ -250,6 +258,19 @@ figure {
   margin: 0;
 }
 
+figcaption {
+  margin-top: 0.2rem;
+
+  color: var(--text-tips);
+  font-size: 0.875rem;
+  opacity: 0.6;
+  text-align: left;
+}
+
+figcaption > h4 {
+  font-size: inherit;
+}
+
 img,
 video,
 svg,
@@ -261,7 +282,6 @@ canvas {
 
 img,
 video {
-  max-width: min(100%, 500px);
   border-style: none;
 }
 
