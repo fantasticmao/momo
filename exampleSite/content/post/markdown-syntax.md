@@ -69,6 +69,15 @@ Tables aren't part of the core Markdown spec, but Hugo supports them out-of-the-
 
 ## Code Blocks
 
+#### Mermaid diagram
+
+```mermaid
+flowchart LR
+    Markdown --> Hugo
+    Hugo --> Mermaid
+    Mermaid --> Diagram
+```
+
 #### Code block with backticks
 
 ```html

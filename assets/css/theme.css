@@ -442,6 +442,10 @@ iframe {
   border-radius: 4px;
 }
 
+.mermaid {
+  overflow-x: auto;
+}
+
 .katex-display {
   overflow-x: auto;
 }
