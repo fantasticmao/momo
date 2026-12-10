@@ -1,0 +1,40 @@
+{{- $giscus := .Site.Params.giscus -}}
+{{- if and $giscus $giscus.repo $giscus.repoId $giscus.category $giscus.categoryId -}}
+{{- $lang := $giscus.lang | default .Site.Language.Lang -}}
+{{- $langKey := $lang | lower -}}
+{{- if in (slice "zh" "zh-cn" "zh-hans") $langKey -}}
+{{- $lang = "zh-CN" -}}
+{{- else if in (slice "zh-tw" "zh-hant") $langKey -}}
+{{- $lang = "zh-TW" -}}
+{{- end -}}
+<div class="comments">
+    <script>
+        let stored = window.localStorage && window.localStorage.getItem("colorscheme");
+        let themeInParams = '{{ default "auto" $giscus.theme }}';
+        let theme = themeInParams;
+
+        if (stored === "dark" || stored === "light") {
+            theme = stored;
+        } else if (themeInParams === "" || themeInParams === "auto") {
+            theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+
+        let s = document.createElement("script");
+        s.src = "https://giscus.app/client.js";
+        s.setAttribute("data-repo", "{{ $giscus.repo }}");
+        s.setAttribute("data-repo-id", "{{ $giscus.repoId }}");
+        s.setAttribute("data-category", "{{ $giscus.category }}");
+        s.setAttribute("data-category-id", "{{ $giscus.categoryId }}");
+        s.setAttribute("data-mapping", '{{ default "pathname" $giscus.mapping }}');
+        s.setAttribute("data-strict", '{{ default "0" $giscus.strict }}');
+        s.setAttribute("data-reactions-enabled", '{{ default "1" $giscus.reactionsEnabled }}');
+        s.setAttribute("data-emit-metadata", '{{ default "0" $giscus.emitMetadata }}');
+        s.setAttribute("data-input-position", '{{ default "bottom" $giscus.inputPosition }}');
+        s.setAttribute("data-theme", theme);
+        s.setAttribute("data-lang", "{{ $lang }}");
+        s.setAttribute("crossorigin", "anonymous");
+        s.setAttribute("async", "");
+        document.querySelector("div.comments").appendChild(s);
+    </script>
+</div>
+{{- end -}}

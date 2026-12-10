@@ -1,6 +1,6 @@
 <footer>
     {{- if not (eq .Kind "home") }}
-    {{ partial "utterances.html" . }}
+    {{ partial "giscus.html" . }}
     {{- end }}
     <p>
         {{- with .Site.Params.author -}}

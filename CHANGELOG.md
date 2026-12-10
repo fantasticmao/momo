@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
+## 2026-12-10
+
+### Changed
+
+- 评论系统由 utterances 换为 giscus。
+
 ## 2026-12-03
 
 ### Added

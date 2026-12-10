@@ -21,6 +21,17 @@ markup:
 
 params:
   author: fantasticmao
+  # giscus:
+  #   repo: owner/repo
+  #   repoId: R_kg...
+  #   category: General
+  #   categoryId: DIC_kw...
+  #   mapping: pathname    # pathname、url、title、og:title、specific、number
+  #   theme: auto          # auto、light、dark，或 giscus 主题名
+  #   lang: zh-CN          # 不填则按站点语言，zh-hans 映射为 zh-CN
+  #   reactionsEnabled: "1"
+  #   inputPosition: bottom
+  #   strict: "0"
 
 menus:
   main:
