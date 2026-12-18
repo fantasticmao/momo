@@ -15,7 +15,7 @@
             {{- range .Pages.ByDate.Reverse }}
             <li id="moment-{{ .Date.Unix }}" class="moment">
                 <article class="moment-content">
-                    <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}"><small>{{ .Date.Format "2006-01-02 15:04:05" }}</small></time>
+                    <time datetime="{{ .Date.Format " 2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02 15:04:05" }}</time>
                     <div class="moment-body">
                         {{ .Content }}
                     </div>
