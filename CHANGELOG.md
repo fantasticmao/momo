@@ -4,11 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
-## 2026-12-10
+## 2026-12-18
 
 ### Changed
 
+- 本地视频短代码改为懒加载。
 - 评论系统由 utterances 换为 giscus。
+- Moments 时间去掉小号字，条目间距加大。
 
 ## 2026-12-03
 

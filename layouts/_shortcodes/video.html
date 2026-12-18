@@ -1,6 +1,6 @@
 {{/* DEFAULTS */}}
 
-<video width="{{ .Get "width" }}" controls playsinline preload="metadata">
+<video width="{{ .Get "width" }}" controls playsinline loading="lazy" preload="metadata">
     <source src="{{ .Get "src" }}#t=0.001" type="video/mp4">
     {{ i18n "video_not_supported" . }}
 </video>
